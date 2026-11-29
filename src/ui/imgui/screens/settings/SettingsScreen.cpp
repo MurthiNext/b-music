@@ -292,6 +292,28 @@ namespace SettingsScreen {
                            },
                            std::move(options)),
                    y, blocked);
+            y += Page::ROW_H;
+
+            Page::label("音乐命名格式", y);
+            select("settings#downloadNaming",
+                   ModeBinding::mapped<Downloads::Naming>(
+                           "settings#downloadNaming", [] { return Downloads::naming(); },
+                           [](Downloads::Naming value) { Downloads::setNaming(value); },
+                           {{Downloads::Naming::Title, "歌曲名"},
+                            {Downloads::Naming::ArtistTitle, "歌手 - 歌曲名"},
+                            {Downloads::Naming::TitleArtist, "歌曲名 - 歌手"}}),
+                   y, blocked);
+            y += Page::ROW_H;
+
+            Page::label("文件分类", y);
+            select("settings#downloadGrouping",
+                   ModeBinding::mapped<Downloads::Grouping>(
+                           "settings#downloadGrouping", [] { return Downloads::grouping(); },
+                           [](Downloads::Grouping value) { Downloads::setGrouping(value); },
+                           {{Downloads::Grouping::None, "关闭"},
+                            {Downloads::Grouping::Artist, "按歌手分"},
+                            {Downloads::Grouping::ArtistAlbum, "按歌手\\专辑分"}}),
+                   y, blocked);
         }
 
         void lookRows(float y, bool blocked) {
@@ -383,7 +405,7 @@ namespace SettingsScreen {
                 case SECTION_LYRICS:
                     cardPage("settings#lyrics", DesktopLyrics::supported() ? 6 : 2, covered, lyricsRows);
                     break;
-                case SECTION_DOWNLOADS: cardPage("settings#downloads", 4, covered, downloadRows); break;
+                case SECTION_DOWNLOADS: cardPage("settings#downloads", 6, covered, downloadRows); break;
                 case SECTION_NETWORK: cardPage("settings#network", 1, covered, networkRows); break;
                 case SECTION_LOOK: cardPage("settings#look", 6, covered, lookRows); break;
                 case SECTION_ABOUT: cardPage("settings#about", 3, covered, aboutRows); break;
